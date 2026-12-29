@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>our romantic journey</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Just+Me+Again+Down+Here&display=swap" rel="stylesheet">
+<style>
+:root{--lav:#D1C9FF;--paper:#e6e1ff;--ink:#000;--soft:#6c5b95;--line:#9a8ac4;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--paper)}
+body{font-family:"Just Me Again Down Here",cursive;color:var(--ink);font-size:1.6rem;line-height:1.3;letter-spacing:.02em}
+/* crinkled paper, drawn in the browser (no image files) */
+body::before{content:"";position:fixed;inset:0;z-index:-1;opacity:.55;mix-blend-mode:multiply;
+background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008' numOctaves='5' seed='8' stitchTiles='stitch'/%3E%3CfeDiffuseLighting surfaceScale='7' lighting-color='white' diffuseConstant='1.1'%3E%3CfeDistantLight azimuth='45' elevation='60'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='600' height='600' filter='url(%23p)'/%3E%3C/svg%3E")}
+main{max-width:760px;margin:auto;padding:64px 22px 90px}
+h1{font-weight:400;font-size:clamp(2.8rem,9vw,4.2rem);line-height:1;text-align:center}
+.intro{text-align:center;max-width:30ch;margin:18px auto 56px;color:var(--ink)}
+ol{list-style:none}
+li{display:grid;grid-template-columns:200px 28px 1fr}
+time{text-align:center;padding:6px 8px 0 0;color:#40345f;font-size:1.5em;line-height:1.1;font-weight:700;-webkit-text-stroke:.4px #40345f}
+/* line and marker */
+.mark{position:relative}
+.mark::before{content:"";position:absolute;left:13px;top:0;bottom:0;width:1.5px;background:var(--line)}
+li:first-child .mark::before{top:24px}
+li:last-child .mark::before{bottom:auto;height:24px}
+.mark::after{content:"";position:absolute;left:8px;top:18px;width:12px;height:12px;border-radius:50%;border:1.5px solid var(--soft);background:var(--paper);transition:background .5s,box-shadow .5s,transform .5s}
+li:hover .mark::after{transform:scale(1.2)}
+li.open .mark::after{background:var(--soft);box-shadow:0 0 0 5px rgba(108,91,149,.18)}
+.entry{padding:0 0 22px 10px;min-width:0}
+h2{font-weight:400;font-size:1.25em}
+button{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;padding:7px 4px;transition:color .4s,transform .4s}
+button:hover{transform:translateX(3px)}
+button:focus-visible{outline:2px dashed var(--soft);border-radius:4px}
+button span{background:linear-gradient(var(--line),var(--line)) left bottom/0 1.5px no-repeat;transition:background-size .7s}
+button:hover span,.open button span{background-size:100% 1.5px}
+/* small red dot, top right = unopened */
+li:not(.read) button span::after{content:"";display:inline-block;width:5px;height:5px;margin-left:2px;border-radius:50%;background:#d92d45;vertical-align:top;position:relative;top:1px}
+.panel p{margin:0 4px .7em;overflow-wrap:break-word}
+.js .panel{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .6s ease,opacity .6s,visibility .6s}
+.js .panel>div{overflow:hidden;min-height:0}
+.js .open .panel{grid-template-rows:1fr;opacity:1;visibility:visible}
+.letter{margin-top:60px;text-align:left;font-size:1.15em;max-width:34ch;margin-inline:auto}
+.letter p+p{margin-top:1em}
+ol,.intro,h1{animation:in 1.4s ease both}
+.intro{animation-delay:.25s}
+ol{animation-delay:.55s}
+@keyframes in{from{opacity:0}}
+/* white page, justified intro, one-line dates */
+main{max-width:800px;margin:40px auto;padding:48px 40px 56px;background:#fff;border-radius:6px;box-shadow:0 3px 18px rgba(64,52,95,.18)}
+header{width:fit-content;max-width:100%;margin:0 auto 56px}
+.intro{width:0;min-width:100%;max-width:none;margin:18px 0 0;text-align:justify;text-align-last:center}
+/* 216px = half the title width, so dates start under its first letter */
+ol{display:grid;grid-template-columns:max-content 28px minmax(0,1fr);margin-left:max(0px,calc(50% - 216px))}
+.panel p{font-size:.9em}
+li{grid-column:1/-1;grid-template-columns:subgrid}
+time{white-space:nowrap;font-size:1.3em}
+.mark::after{background:#fff}
+@media(max-width:840px){main{margin:16px 8px}}
+@media(max-width:760px){
+body{font-size:1.2rem}
+main{margin:8px;padding:28px 8px 36px}
+ol{grid-template-columns:max-content 20px minmax(0,1fr)}
+time{font-size:clamp(16px,4.4vw,29px);padding:8px 2px 0 0}
+h2{font-size:clamp(14px,3.6vw,25px)}
+.mark::before{left:9px}
+.mark::after{left:4px}
+.entry{padding-left:2px}
+}
+/* ending: same width as the title and intro */
+.letter{max-width:min(620px,100%);margin:60px auto 0;text-align:justify;text-align-last:center}
+/* intro and ending share one width */
+.intro,.letter{width:min(620px,100%);min-width:0;max-width:100%;margin-left:auto;margin-right:auto}
+/* heart markers */
+.mark::after,li.open .mark::after{left:5px;top:16px;width:18px;height:17px;border:0;border-radius:0;box-shadow:none;background:var(--lav);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 22C5 16 0 11.5 0 6.5C0 2.8 2.8 0 6.3 0C8.6 0 10.8 1.2 12 3.2C13.200 1.200 15.400 0 17.7 0C21.200 0 24 2.800 24 6.500C24 11.500 19 16 12 22Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 22C5 16 0 11.5 0 6.5C0 2.8 2.8 0 6.3 0C8.6 0 10.8 1.2 12 3.2C13.200 1.200 15.400 0 17.7 0C21.200 0 24 2.800 24 6.500C24 11.500 19 16 12 22Z'/%3E%3C/svg%3E") center/contain no-repeat}
+li.open .mark::after{background:var(--soft)}
+@media(max-width:760px){.mark::after,li.open .mark::after{left:2px;width:16px;height:15px}}
+/* timeline centred in the white container; fixed text column so it never jumps when opened */
+ol{margin-left:0;justify-content:center;grid-template-columns:max-content 28px minmax(0,390px)}
+@media(max-width:760px){ol{grid-template-columns:max-content 20px minmax(0,390px)}}
+/* equal gaps above and below the timeline (the last entry already has 22px below it) */
+header{margin-bottom:32px}
+.letter{margin-top:10px}
+h1{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+.music{position:fixed;right:14px;bottom:14px;width:auto;padding:6px 14px;background:#fff;border:1.5px solid var(--line);border-radius:20px;font-size:.85em}
+.music[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>our romantic journey</h1>
+<p class="intro">i thought it would be nice to put together some of our memories, especially the little things that might otherwise get forgotten.</p>
+</header>
+
+<!-- to edit a memory, change the date, title or paragraphs inside its <li> -->
+<ol>
+<li><time>10/3</time><div class="mark"></div><div class="entry"><h2><button><span>how it all started</span></button></h2><div class="panel"><div>
+<p>at this point, we were just acquaintances because we used to play deadlock with the rest of the discord server. one day when i was awake at an ungodly hour, i noticed you listening to spotify.</p>
+<p>i messaged you that day to ask what you were listening to, and you told me it was "dance, baby" by boy pablo. we ended up listening to music together over discord.</p>
+<p>then "her" by harvey played, and you mentioned that the band had died, which somehow made me cry.</p>
+<p>later that day, you helped me with my genshin dailies because my external disk got corrupted. i was surprised as to why you were willing to help me out. we barely knew anything about each other, yet here i was about to trust you with my passwords.</p>
+</div></div></div></li>
+
+<li><time>11/3 - 22/3</time><div class="mark"></div><div class="entry"><h2><button><span>getting familiar with each other</span></button></h2><div class="panel"><div>
+<p>you helped me continuously with my genshin dailies since i had the welkin and i was texting you every day to remind you of it, and on 14 march, i asked you to play valorant with me. by the 16th, i was already comfortable enough to give you access to my valorant account, to smurf with the rest of us.</p>
+<p>you were also getting ready to move to nagaoka on 18 march.</p>
+<p>what i particularly remember was when we played resident evil together on 22 march with my ex-boyfriend. he got jealous because i kept laughing at your lame jokes. honestly, i still find that funny.</p>
+<p>i ended up crying and venting to you afterwards. later that day, we played minecraft, and you decorated my kitchen with many decorations. i was so happy with it that i posted it on instagram and even asked you to follow my second account, so you could see it.</p>
+<p>looking back, there were already quite a few little moments between us.</p>
+</div></div></div></li>
+
+<li><time>24/3 - 10/4</time><div class="mark"></div><div class="entry"><h2><button><span>you actually texted me first!</span></button></h2><div class="panel"><div>
+<p>on 24 march, you texted me first for the very first time. you sent me a picture of your food and asked whether it was good.</p>
+<p>on 26 march, i was having period cramps (i posted it on instagram), and you replied to my instagram story to wish me well. naturally, i joked about projecting my pain onto you.</p>
+<p>i also invited you to my discord server on 3 april because my ex was excessively stalking me. you ended up falling asleep while watching me play creature kitchen.</p>
+<p>then, on 10 april, you sent me a karaoke video. i got to hear your voice properly and was genuinely surprised by how talented you are.</p>
+</div></div></div></li>
+
+<li><time>15/4 - 17/4</time><div class="mark"></div><div class="entry"><h2><button><span>getting to know each other beyond the games</span></button></h2><div class="panel"><div>
+<p>on 15 april, i texted you first to ask if you wanted to play deadlock. we ended up having a much deeper conversation than i expected.</p>
+<p>we talked about our futures, your plans to settle in japan, your previous relationship and our experiences with love. i also told you about how i sometimes cared too much and wanted to learn how to be better, while you shared that you wanted to stop being avoidant and learn to care more for your future partner.</p>
+<p>the following day, you told me you were reconnecting with your ex who had reached out to you, but that you weren't looking for a relationship. i wished you happiness and hoped you would find the love you deserved.</p>
+<p>you also asked me to help you become a better partner someday, considering my experience with an avoidant ex. funny enough, my own ex asked to get back together around that time, and i turned him down.</p>
+<p>on 17 april, we listened to music together, while you were assembling your desk. i shared my yearning playlists and continued talking about our previous relationships and heartbreak. i remember telling you how terribly i had cried over my last relationship.</p>
+<p>i think this was when we started becoming more comfortable talking about things that weren't necessarily easy to share.</p>
+</div></div></div></li>
+
+<li><time>18/4 - 19/4</time><div class="mark"></div><div class="entry"><h2><button><span>getting a little too comfortable?</span></button></h2><div class="panel"><div>
+<p>on 18 april, i went out with dani for karaoke, but you kept texting me throughout the day. apparently, i was smiling at my phone so much that dani started getting suspicious.</p>
+<p>we also started sharing old pictures and talking about random things, including our heights, which led you to send me a picture of your passport. i was genuinely surprised by how comfortable you are with me to share private information.</p>
+<p>the following day, we somehow ended up discussing our preferences, including how much i like men's hands. i also opened up about some of my body insecurities, and you listened. i remember you apologising when you realised that something was a sensitive topic for me.</p>
+<p>i also told you about my little crush, and you encouraged me to confess. unfortunately, i wasn't quite ready to tell another man that i loved him.</p>
+<p>but one thing you said that day stayed with me. you described your first impression of me as someone bright and genuine, with a contagious laugh that made people feel lighter. i don't think you realised how much i appreciated hearing that.</p>
+</div></div></div></li>
+
+<li><time>22/4 - 29/4</time><div class="mark"></div><div class="entry"><h2><button><span>so, you missed me?</span></button></h2><div class="panel"><div>
+<p>on 22 april, you told me you missed me. obviously, i had to tease you and ask whether you missed me or were just stalking me.</p>
+<p>then came our stardew valley conversation on 25 april.</p>
+<p>i got ragebaited by something you did which led me to say, "kalau tak suka, bagitau je lah!"</p>
+<p>and you replied, "kalau suka cakap apa." which was so cute, your subtle way of expressing that you were developing feelings for me. i kept it light hearted though, as i said, i wasn't ready to rush into a new relationship literally the week after my breakup.</p>
+<p>on 27 april, i finally admitted that i missed you too, and you told me you had already missed me. i guess, i really liked talking to you.</p>
+<p>then, on 29 april, you brought me up while i was playing teamfight tactics. more teasing, more stalking jokes, and eventually you admitted that you did miss me. at this point, we started saying we missed each other more often. i think we both knew there was something going on. we just hadn't properly said it yet.</p>
+</div></div></div></li>
+
+<li><time>30/4</time><div class="mark"></div><div class="entry"><h2><button><span>from discord to imessage</span></button></h2><div class="panel"><div>
+<p>we exchanged phone numbers because i had made a joke about receiving a spam call from japan, and you said:</p>
+<p>"that's not my number"<br>"this is"</p>
+<p>so, we finally moved from discord to imessage.</p>
+<p>we started calling and facetiming almost every day, usually for around an hour. it became a regular part of my day, and our conversations were getting increasingly flirtatious.</p>
+<p>i think our feelings were becoming quite obvious by then, even though neither of us had properly confessed yet.</p>
+</div></div></div></li>
+
+<li><time>2/5</time><div class="mark"></div><div class="entry"><h2><button><span>the moon method</span></button></h2><div class="panel"><div>
+<p>and then came 2 may. you finally confessed to me using the moon method. you told me you didn't want much, just me. all of me. i reciprocated, because i liked you too.</p>
+<p>i think this was when we finally stopped pretending that there wasn't something more between us. our conversations became more intimate, and we started sharing parts of ourselves that we probably wouldn't have shared with just anyone.</p>
+<p>i don't think either of us expected things to turn out this way when we first started talking.</p>
+</div></div></div></li>
+
+<li><time>7/5</time><div class="mark"></div><div class="entry"><h2><button><span>a different understanding of love</span></button></h2><div class="panel"><div>
+<p>you shared 1 corinthians 13 with me, the passage about love being patient, kind and enduring.</p>
+<p>you told me that you wanted to love according to those principles, not just towards me, but towards everyone around you. i thought that was really meaningful.</p>
+<p>at the same time, i was feeling like things were moving rather quickly. i wasn't ready to officially enter a relationship just yet, and i wanted us to take our time. i was just glad we could talk about that honestly.</p>
+</div></div></div></li>
+
+<li><time>10/5</time><div class="mark"></div><div class="entry"><h2><button><span>letting each other in</span></button></h2><div class="panel"><div>
+<p>we had some really deep conversations around this time. we shared our past experiences, the things that hurt us, our insecurities and the parts of ourselves that weren't always easy to talk about.</p>
+<p>i remember worrying that i was trauma dumping or becoming a burden by sharing so much. but you reassured me that i wasn't. you told me that you would always be there with open arms.</p>
+<p>i think it meant a lot to me to have someone who was willing to listen without making me feel like i had to hide the difficult parts of myself.</p>
+</div></div></div></li>
+
+<li><time>11/5</time><div class="mark"></div><div class="entry"><h2><button><span>the words i had never said first</span></button></h2><div class="panel"><div>
+<p>i initially told you that i wasn't ready to say "i love you" just yet because i didn't feel like it was the right time. you respected that and told me you would wait.</p>
+<p>but after you fell asleep during our facetime call, i quietly said, "goodnight, i love you." you suddenly stirred, turned towards the screen and started crying because you couldn't believe i had finally opened my heart to you.</p>
+<p>honestly, i was in disbelief too. but i trusted my instincts, and so did you.</p>
+<p>later that day, we talked about my trust issues, my emotional walls, my insecurities and how i had always believed that nobody could love me as much as i loved others. you also had to clarify to your returning ex about your feelings for me, and you didn't want to leave her hanging. that was really righteous of you, and i'm so proud of you for doing that despite your crippling social anxiety.</p>
+<p>i told you that you made me feel cared for without needing grand gestures, expensive gifts or even the right words all the time. i had never been the one to say "i love you" first, not even to my own family. but somehow, with you, i found the courage to say it.</p>
+<p>you softened my heart in ways i didn't expect. and i remember you telling me that you never thought i would open up to you like that, especially after everything i had experienced.</p>
+<p>i think this is one of the memories i'll always hold close to my heart.</p>
+</div></div></div></li>
+</ol>
+
+<div class="letter">
+<p>i didn't know you would eventually become someone i would look forward to talking to every day. i didn't know that we'd have so many little jokes, conversations and memories together.</p>
+<p>happy birthday, my favourite person.</p>
+</div>
+</main>
+<script>
+document.documentElement.classList.add("js");
+const items = [...document.querySelectorAll("li")];
+items.forEach((li, i) => {
+  const btn = li.querySelector("button"), panel = li.querySelector(".panel");
+  btn.type = "button";
+  panel.id = "memory-" + (i + 1);
+  btn.setAttribute("aria-controls", panel.id);
+  btn.setAttribute("aria-expanded", "false");
+  btn.setAttribute("aria-description", "unopened");
+  btn.addEventListener("click", () => {
+    const opening = !li.classList.contains("open");
+    li.classList.add("read");
+    btn.removeAttribute("aria-description");
+    items.forEach(other => {
+      const on = other === li && opening;
+      other.classList.toggle("open", on);
+      other.querySelector("button").setAttribute("aria-expanded", on);
+    });
+    // after the previous entry closes, keep the new title in view
+    if (opening) setTimeout(() => {
+      if (btn.getBoundingClientRect().top < 0) li.scrollIntoView();
+    }, 650);
+  });
+});
+
+// MUSIC: upload these files next to index.html. add or remove names here.
+const songs = [
+  "1. Dance, Baby!.mp3",
+  "2. Harvey.mp3",
+  "3. Someone To Spend Time With.mp3",
+  "4. That I Miss You.mp3",
+  "5. A Night To Remember.mp3",
+  "6. Radio.mp3",
+  "7. Meet You Again.mp3",
+  "8. Parking Lots.mp3",
+  "9. Sweet.mp3",
+  "10. Glue Song (feat. Clairo).mp3",
+  "11. Those Eyes (feat. Zeph).mp3",
+  "12. Something About You.mp3",
+  "13. Daydreaming.mp3",
+  "14. Self Aware.mp3",
+  "15. I'm Yours.mp3",
+  "16. Dial 143.mp3",
+  "17. Be Around Me.mp3",
+  "18. THE SHADE.mp3",
+  "19. Red Dress.mp3",
+  "20. Hotel Room.mp3",
+  "21. die first.mp3",
+  "22. Diet Mountain Dew.mp3",
+  "23. dance partner.mp3",
+  "24. Hey Lover!.mp3",
+  "25. About Last Night...mp3",
+  "26. Call Me Please.mp3",
+  "27. Amtrak.mp3",
+  "28. Turned Away.mp3",
+  "29. Would You Mind.mp3",
+  "30. Cheerleader.mp3",
+  "31. 7_44.mp3",
+  "32. A Sweeter Place (feat. Kid Cudi).mp3"
+];
+const audio = new Audio();
+const toggle = document.createElement("button");
+toggle.className = "music";
+toggle.type = "button";
+toggle.hidden = true;
+document.body.appendChild(toggle);
+let track = 0, started = false, failed = 0;
+const play = () => audio.play().catch(() => {});
+function load(n) { track = n % songs.length; audio.src = encodeURIComponent(songs[track]); play(); }
+audio.addEventListener("ended", () => load(track + 1));
+audio.addEventListener("error", () => { if (++failed < songs.length) load(track + 1); else toggle.hidden = true; });
+audio.addEventListener("playing", () => { failed = 0; toggle.hidden = false; toggle.textContent = "pause music"; });
+audio.addEventListener("pause", () => { toggle.textContent = "play music"; });
+toggle.addEventListener("click", () => audio.paused ? play() : audio.pause());
+items.forEach(li => li.querySelector("button").addEventListener("click", () => {
+  if (!started) { started = true; load(0); }
+}));
+</script>
+</body>
+</html>
