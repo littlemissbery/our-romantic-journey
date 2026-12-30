@@ -101,6 +101,11 @@ h1{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset
 .player svg{width:22px;height:22px;fill:#6c5b95}
 .player .music{width:34px;height:34px;border-radius:50%;background:#6c5b95}
 .player .music svg{fill:#fff;width:20px;height:20px}
+/* song name above the buttons */
+.player{flex-wrap:wrap;justify-content:center;width:250px}
+.song-name{flex-basis:100%;text-align:center;font-size:.85em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.player:active{cursor:grabbing}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -291,11 +296,15 @@ const volume = document.createElement("input");
 volume.type = "range";
 volume.min = 0; volume.max = 1; volume.step = 0.05; volume.value = 0.6;
 volume.setAttribute("aria-label", "music volume");
-box.append(prev, toggle, next, volume);
+const songName = document.createElement("div");
+songName.className = "song-name";
+box.append(songName, prev, toggle, next, volume);
 document.body.appendChild(box);
 let track = 0, started = false, failed = 0;
 const play = () => audio.play().catch(() => {});
-function load(n) { track = (n + songs.length) % songs.length; audio.src = encodeURIComponent(songs[track]); play(); }
+function load(n) { track = (n + songs.length) % songs.length;
+  // shows the filename without its number and ".mp3"
+  songName.textContent = songs[track].replace(/^\d+\.\s*/, "").replace(/\.mp3$/, "").toLowerCase(); audio.src = encodeURIComponent(songs[track]); play(); }
 audio.addEventListener("ended", () => load(track + 1));
 audio.addEventListener("error", () => { if (++failed < songs.length) load(track + 1); else { failed = 0; started = false; setIcon(false); toggle.title = "songs not found"; } });
 audio.addEventListener("playing", () => { failed = 0; setIcon(true); });
@@ -311,6 +320,22 @@ items.forEach(li => li.querySelector("button").addEventListener("click", () => {
   box.hidden = false;
   if (!started) { started = true; load(0); }
 }));
+
+// drag the player by its song name or any empty space
+let grab = null;
+box.addEventListener("pointerdown", e => {
+  if (e.target.closest && e.target.closest("button, input")) return;
+  const r = box.getBoundingClientRect();
+  grab = { x: e.clientX - r.left, y: e.clientY - r.top };
+  box.setPointerCapture(e.pointerId);
+});
+box.addEventListener("pointermove", e => {
+  if (!grab) return;
+  const x = Math.max(0, Math.min(e.clientX - grab.x, document.documentElement.clientWidth - box.offsetWidth));
+  const y = Math.max(0, Math.min(e.clientY - grab.y, window.innerHeight - box.offsetHeight));
+  Object.assign(box.style, { left: x + "px", top: y + "px", right: "auto", bottom: "auto" });
+});
+["pointerup", "pointercancel"].forEach(n => box.addEventListener(n, () => { grab = null; }));
 </script>
 </body>
 </html>
